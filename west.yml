@@ -1,0 +1,33 @@
+manifest:
+  remotes:
+    - name: zephyrproject-rtos
+      url-base: https://github.com/zephyrproject-rtos
+
+    - name: adiilo
+      url-base: https://github.com/Adiilo
+
+  projects:
+    # Zephyr revision used for the successful MPFS Discovery validation builds.
+    # import: true also imports the modules pinned by this Zephyr revision.
+    - name: zephyr
+      remote: zephyrproject-rtos
+      revision: 96d892e878ba66c2f3c6e8a1f67dac13ab28f3c9
+      import: true
+
+    # Out-of-tree MPFS Discovery board. Its zephyr/module.yml registers the
+    # repository root as a Zephyr board root.
+    - name: mpfs_discovery_zephyr_board
+      remote: adiilo
+      revision: 33b8d0e9ddc5872e25e6d28b3348f8fa3b79ca3b
+      path: modules/lib/mpfs_discovery_zephyr_board
+
+    # Packaging utility repository. This is managed by west for reproducible
+    # workspace setup, but it is not a Zephyr module.
+    - name: mpfs_discovery_hss_tools
+      remote: adiilo
+      revision: cdfcf5503171c5cd79d1445b86215d41a7d6b4d9
+      path: tools/mpfs_discovery_hss_tools
+
+  self:
+    # west init clones this manifest repository into <workspace>/manifest.
+    path: manifest
